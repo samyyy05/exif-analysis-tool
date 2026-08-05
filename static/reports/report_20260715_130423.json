@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-07-15T13:04:23.364010",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 1,
+    "total_anomalies": 0
+  },
+  "anomalies": [],
+  "images": [
+    {
+      "filename": "02_paris_midi.jpg",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\02_paris_midi.jpg",
+      "file_size": 30965,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "timestamp": "2024-06-15 10:00:00",
+      "timestamp_iso": "2024-06-15T10:00:00",
+      "gps": {
+        "latitude": 48.86,
+        "longitude": 2.355,
+        "altitude": 35.0
+      },
+      "device": {
+        "make": "TestCam",
+        "model": "EXIF-Analyzer Test Rig",
+        "software": "generate_test_images.py"
+      },
+      "orientation": null,
+      "has_exif": true,
+      "raw_exif_count": 7
+    }
+  ]
+}

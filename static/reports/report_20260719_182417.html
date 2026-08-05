@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'analyse EXIF - Détection de géolocalisations suspectes</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --success: #16a34a;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header .meta { opacity: 0.9; font-size: 0.95em; }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            font-size: 1.4em;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--gray-200);
+            color: var(--gray-800);
+        }
+        
+        /* Summary stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .stat-card.critical { border-top-color: var(--danger); }
+        .stat-card.high { border-top-color: var(--warning); }
+        .stat-card.success { border-top-color: var(--success); }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--gray-800);
+        }
+        
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 0.9em;
+            margin-top: 4px;
+        }
+        
+        /* Anomalies table */
+        .anomalies-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        
+        .anomalies-table th {
+            background: var(--gray-100);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-600);
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .anomalies-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .anomalies-table tr:hover { background: var(--gray-100); }
+        
+        .severity-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .severity-CRITICAL {
+            background: #fecaca;
+            color: #991b1b;
+        }
+        
+        .severity-HIGH {
+            background: #fde68a;
+            color: #92400e;
+        }
+        
+        .severity-MEDIUM {
+            background: #bfdbfe;
+            color: #1e40af;
+        }
+        
+        .severity-LOW {
+            background: #bbf7d0;
+            color: #166534;
+        }
+        
+        /* Photos grid */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        
+        .photo-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .photo-card.has-gps {
+            border-left: 4px solid var(--success);
+        }
+        
+        .photo-card.no-gps {
+            border-left: 4px solid var(--gray-200);
+            opacity: 0.7;
+        }
+        
+        .photo-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+        
+        .photo-meta {
+            font-size: 0.85em;
+            color: var(--gray-600);
+        }
+        
+        .photo-meta span {
+            display: inline-block;
+            margin-right: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .gps-coords {
+            font-family: 'Courier New', monospace;
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        
+        /* Maps section */
+        .maps-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        
+        .map-link:hover {
+            background: #1d4ed8;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray-600);
+            font-size: 0.9em;
+        }
+        
+        /* Severity summary */
+        .severity-summary {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        
+        .severity-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--gray-100);
+            border-radius: 8px;
+        }
+        
+        .severity-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-CRITICAL { background: var(--danger); }
+        .dot-HIGH { background: var(--warning); }
+        .dot-MEDIUM { background: var(--primary); }
+        .dot-LOW { background: var(--success); }
+        
+        @media print {
+            .header { background: var(--primary) !important; -webkit-print-color-adjust: exact; }
+            .card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Rapport d'analyse EXIF - Détection de géolocalisations suspectes</h1>
+            <div class="meta">
+                <p>Généré le 19/07/2026 à 18:24:17</p>
+                <p>1 image(s) analysée(s) | 1 avec données GPS | 1 anomalie(s) détectée(s)</p>
+            </div>
+        </div>
+        
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+            <div class="stat-card critical">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Anomalies critiques</div>
+            </div>
+            <div class="stat-card high">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Anomalies élevées</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Photos géolocalisées</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Total images analysées</div>
+            </div>
+        </div>
+        
+        <!-- Executive Summary -->
+        <div class="card">
+            <h2>Résumé exécutif</h2>
+            <p>Sur 1 image(s) analysée(s), 1 contien(nen)t des données GPS exploitables. 1 anomalie(s) ont été identifiée(s), dont 0 critique(s) et 1 de niveau élevé. Des photos ont été prises dans des pays non autorisés: Maroc. <strong>Une investigation est recommandée pour les anomalies de niveau élevé.</strong></p>
+            
+            <div class="severity-summary">
+                
+                <div class="severity-item">
+                    <span class="severity-dot dot-HIGH"></span>
+                    <span><strong>HIGH:</strong> 1</span>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Anomalies Detail -->
+        
+        <div class="card">
+            <h2>Détail des anomalies (1)</h2>
+            <table class="anomalies-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Sévérité</th>
+                        <th>Description</th>
+                        <th>Fichiers concernés</th>
+                        <th>Coordonnées</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><strong>COUNTRY</strong></td>
+                        <td><span class="severity-badge severity-HIGH">HIGH</span></td>
+                        <td>Photo prise dans un pays non autorisé: Maroc (MA)</td>
+                        <td>IMG_1800.JPEG</td>
+                        <td>
+                            
+                            <span class="gps-coords">35.0596, -2.2122</span>
+                            
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <!-- Maps -->
+        
+        <div class="card">
+            <h2>Cartes générées</h2>
+            <p>Cliquez sur les liens ci-dessous pour ouvrir les cartes interactives dans votre navigateur :</p>
+            <div class="maps-links">
+                
+                <a href="C:\Users\hp\Desktop\exif-analysis-tool\static\maps\IMG_1800.JPEG" class="map-link" target="_blank">
+                    🗺️ IMG_1800.JPEG
+                </a>
+                
+                <a href="C:\Users\hp\Desktop\exif-analysis-tool\static\maps\anomaly_map_20260719_182417.html" class="map-link" target="_blank">
+                    🗺️ anomaly_map_20260719_182417.html
+                </a>
+                
+                <a href="C:\Users\hp\Desktop\exif-analysis-tool\static\maps\heatmap_20260719_182417.html" class="map-link" target="_blank">
+                    🗺️ heatmap_20260719_182417.html
+                </a>
+                
+            </div>
+        </div>
+        
+        
+        <!-- Photos Detail -->
+        <div class="card">
+            <h2>Détail des images analysées (1)</h2>
+            <div class="photos-grid">
+                
+                <div class="photo-card has-gps">
+                    <div class="photo-name">IMG_1800.JPEG</div>
+                    <div class="photo-meta">
+                        
+                        <span>📍 <span class="gps-coords">35.0596, -2.2122</span></span>
+                        
+                        
+                        <br>
+                        
+                        
+                        <br>
+                        <span>📐 1242x2208</span>
+                        <span>💾 695.1 Ko</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Rapport généré par EXIF Analyzer v1.0.0 | 19/07/2026 18:24:17</p>
+        </div>
+    </div>
+</body>
+</html>

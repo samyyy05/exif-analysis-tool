@@ -1,0 +1,27 @@
+2026-07-15 13:04:23 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-15 13:04:23 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-15 13:04:23 | INFO     | exif_analyzer | app.py:269 | 0 anomalie(s) détectée(s)
+2026-07-15 13:05:40 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-15 13:05:40 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-15 13:05:40 | INFO     | exif_analyzer | app.py:269 | 0 anomalie(s) détectée(s)
+2026-07-15 13:06:38 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-15 13:06:38 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-15 13:06:39 | INFO     | exif_analyzer | app.py:269 | 1 anomalie(s) détectée(s)
+2026-07-16 14:27:05 | INFO     | exif_analyzer | app.py:368 | Upload de 3 fichier(s) - Anomalies: True
+2026-07-16 14:27:05 | INFO     | exif_analyzer | app.py:338 | 3 image(s) analysée(s)
+2026-07-16 14:27:07 | INFO     | exif_analyzer | app.py:269 | 2 anomalie(s) détectée(s)
+2026-07-16 15:35:39 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-16 15:35:39 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-16 15:35:39 | INFO     | exif_analyzer | app.py:269 | 0 anomalie(s) détectée(s)
+2026-07-16 15:36:37 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-16 15:36:37 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-16 15:36:37 | INFO     | exif_analyzer | app.py:269 | 0 anomalie(s) détectée(s)
+2026-07-19 18:24:16 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-19 18:24:16 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-19 18:24:16 | INFO     | exif_analyzer | app.py:269 | 1 anomalie(s) détectée(s)
+2026-07-19 18:25:57 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-19 18:25:57 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-19 18:25:57 | INFO     | exif_analyzer | app.py:269 | 1 anomalie(s) détectée(s)
+2026-07-19 18:26:30 | INFO     | exif_analyzer | app.py:368 | Upload de 1 fichier(s) - Anomalies: True
+2026-07-19 18:26:30 | INFO     | exif_analyzer | app.py:338 | 1 image(s) analysée(s)
+2026-07-19 18:26:30 | INFO     | exif_analyzer | app.py:269 | 0 anomalie(s) détectée(s)

@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-07-16T14:27:07.608902",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 3,
+    "total_with_gps": 2,
+    "total_anomalies": 2
+  },
+  "anomalies": [
+    {
+      "type": "COUNTRY",
+      "severity": "HIGH",
+      "description": "Photo prise dans un pays non autorisé: Maroc (MA)",
+      "affected_files": [
+        "IMG_2500.JPEG"
+      ],
+      "coordinates": [
+        34.03295555555555,
+        -6.835522222222222
+      ],
+      "details": {
+        "country": "Maroc",
+        "country_code": "MA",
+        "address": "Place du Sémaphore, Kasbah des Oudayas, Arrondissement Hassan, Rabat, Pachalik de Rabat, Préfecture de Rabat, Rabat-Salé-Kénitra, 10030, Maroc",
+        "allowed_countries": [
+          "FR"
+        ]
+      },
+      "timestamp": null
+    },
+    {
+      "type": "COUNTRY",
+      "severity": "HIGH",
+      "description": "Photo prise dans un pays non autorisé: Maroc (MA)",
+      "affected_files": [
+        "IMG_3467.JPEG"
+      ],
+      "coordinates": [
+        34.00412222222222,
+        -6.84598611111111
+      ],
+      "details": {
+        "country": "Maroc",
+        "country_code": "MA",
+        "address": "Avenue Inaouin, Agdal, Arrondissement Agdal-Riyad, Rabat, Pachalik de Rabat, Préfecture de Rabat, Rabat-Salé-Kénitra, 10080, Maroc",
+        "allowed_countries": [
+          "FR"
+        ]
+      },
+      "timestamp": null
+    }
+  ],
+  "images": [
+    {
+      "filename": "IMG_2500.JPEG",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\IMG_2500.JPEG",
+      "file_size": 463714,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1242,
+        "height": 2208
+      },
+      "timestamp": null,
+      "timestamp_iso": null,
+      "gps": {
+        "latitude": 34.03295555555555,
+        "longitude": -6.835522222222222
+      },
+      "device": {},
+      "orientation": 1,
+      "has_exif": true,
+      "raw_exif_count": 15
+    },
+    {
+      "filename": "IMG_3467.JPEG",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\IMG_3467.JPEG",
+      "file_size": 466593,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1242,
+        "height": 2208
+      },
+      "timestamp": null,
+      "timestamp_iso": null,
+      "gps": {
+        "latitude": 34.00412222222222,
+        "longitude": -6.84598611111111
+      },
+      "device": {},
+      "orientation": 1,
+      "has_exif": true,
+      "raw_exif_count": 15
+    },
+    {
+      "filename": "Morocco_-_Rabat_31387775324.jpg",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\Morocco_-_Rabat_31387775324.jpg",
+      "file_size": 1228085,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 2500,
+        "height": 1248
+      },
+      "timestamp": "2016-11-24 19:50:26",
+      "timestamp_iso": "2016-11-24T19:50:26",
+      "gps": null,
+      "device": {
+        "make": "SONY",
+        "model": "DSC-RX100",
+        "software": "Adobe Photoshop Lightroom 6.7 (Macintosh)",
+        "lens_model": "28-100mm F1.8-4.9",
+        "lens_spec": [
+          10.4,
+          37.1,
+          1.8,
+          4.9
+        ]
+      },
+      "orientation": null,
+      "has_exif": true,
+      "raw_exif_count": 43
+    }
+  ]
+}

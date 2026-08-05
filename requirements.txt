@@ -1,0 +1,14 @@
+Flask>=3.0.0
+Flask-WTF>=1.2.1
+python-dotenv>=1.0.0
+Pillow>=10.0.0
+folium>=0.15.0
+geopy>=2.4.0
+scikit-learn>=1.3.0
+pandas>=2.0.0
+numpy>=1.24.0
+colorama>=0.4.6
+
+# Optionnel : uniquement requis pour régénérer les images de test
+# (test_images/generate_test_images.py), pas pour l'application elle-même.
+piexif>=1.1.3

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d5766621c508f24434041d675a367690 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+        <div style="position: fixed; bottom: 50px; right: 50px; z-index: 1000; 
+                    background: white; padding: 12px; border-radius: 8px; 
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-family: Arial, sans-serif;
+                    font-size: 0.85em; min-width: 180px;">
+            <h4 style="margin: 0 0 8px 0; color: #333;">Légende</h4>
+            <div style="display: flex; align-items: center; margin: 4px 0;">
+                <span style="background: #72b6b5; width: 12px; height: 12px; 
+                           border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                <span>Photo normale</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 4px 0;">
+                <span style="background: #28a745; width: 12px; height: 12px; 
+                           border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                <span>Point de départ</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 4px 0;">
+                <span style="background: #9c27b0; width: 12px; height: 12px; 
+                           border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                <span>Point d'arrivée</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 4px 0;">
+                <span style="background: #d32f2f; width: 12px; height: 12px; 
+                           border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                <span>Anomalie critique</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 4px 0;">
+                <span style="background: #f57c00; width: 12px; height: 12px; 
+                           border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                <span>Anomalie élevée</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 4px 0;">
+                <span style="background: #1976d2; width: 12px; height: 12px; 
+                           border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                <span>Trajectoire</span>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_d5766621c508f24434041d675a367690" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d5766621c508f24434041d675a367690 = L.map(
+                "map_d5766621c508f24434041d675a367690",
+                {
+                    center: [34.01853899965908, -6.840755055245315],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 6,
+                    zoomControl: true,
+                    preferCanvas: false,
+                    title: "Carte des g\u00e9olocalisations",
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_316a6a046f801915e6f50701aa0058f3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detectRetina": false, "maxNativeZoom": 19, "maxZoom": 19, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+        
+    
+            tile_layer_316a6a046f801915e6f50701aa0058f3.addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var tile_layer_908df5202ef207dca9ef51700cc360ad = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_908df5202ef207dca9ef51700cc360ad.addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var tile_layer_ba98a05e92a926832445fc0b978e9bc0 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_ba98a05e92a926832445fc0b978e9bc0.addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var tile_layer_a5114f80beb0f08cbdce79e5d10eb15f = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {"attribution": "Esri", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+        
+    
+            tile_layer_a5114f80beb0f08cbdce79e5d10eb15f.addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var marker_cluster_5fa2b454028a06d0af6f7f93d7a3effa = L.markerClusterGroup(
+                {}
+            );
+        
+    
+            marker_cluster_5fa2b454028a06d0af6f7f93d7a3effa.addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var marker_a4f64e85d927a72517e13f2b19ef4d9e = L.marker(
+                [34.03295555555555, -6.835522222222222],
+                {}
+            ).addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var icon_0e2b7d374e3ccb323c6174bb2543e721 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "play", "iconColor": "white", "markerColor": "green", "prefix": "fa"}
+            );
+            marker_a4f64e85d927a72517e13f2b19ef4d9e.setIcon(icon_0e2b7d374e3ccb323c6174bb2543e721);
+        
+    
+        var popup_6dea1bcf089d6b549024043d04c311f0 = L.popup({"maxWidth": 400});
+
+        
+            
+                var html_fa39dfed43d3c325e5e863ed7194f4c9 = $(`<div id="html_fa39dfed43d3c325e5e863ed7194f4c9" style="width: 100.0%; height: 100.0%;">         <div style="min-width: 280px; font-family: Arial, sans-serif;">             <h4 style="margin: 0 0 8px 0; color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 4px;">                 📷 IMG_2500.JPEG             </h4>                          <table style="width: 100%; font-size: 0.9em;">                 <tr>                     <td style="color: #666; padding: 2px 8px 2px 0;"><b>Coordonnées:</b></td>                     <td>34.032956, -6.835522</td>                 </tr>                 <tr>                     <td style="color: #666;"><b>Format DMS:</b></td>                     <td>34°1'58.6"N, 6°50'7.9"W</td>                 </tr>                          <tr>                     <td style="color: #666;"><b>Date:</b></td>                     <td>Non disponible</td>                 </tr>                 <tr>                     <td style="color: #666;"><b>Appareil:</b></td>                     <td>Non disponible</td>                 </tr>             </table>                      <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #ddd;">                 <h5 style="color: #d32f2f; margin: 0 0 6px 0;">⚠️ Anomalies détectées</h5>                              <div style="background: #f57c0015; border-left: 3px solid #f57c00;                              padding: 4px 8px; margin: 4px 0; border-radius: 0 4px 4px 0;">                     <span style="color: #f57c00; font-weight: bold; font-size: 0.85em;">                         HIGH                     </span><br>                     <span style="font-size: 0.85em;">Photo prise dans un pays non autorisé: Maroc (MA)</span>                 </div>                 </div></div></div>`)[0];
+                popup_6dea1bcf089d6b549024043d04c311f0.setContent(html_fa39dfed43d3c325e5e863ed7194f4c9);
+            
+        
+
+        marker_a4f64e85d927a72517e13f2b19ef4d9e.bindPopup(popup_6dea1bcf089d6b549024043d04c311f0)
+        ;
+
+        
+    
+    
+            marker_a4f64e85d927a72517e13f2b19ef4d9e.bindTooltip(
+                `<div>
+                     IMG_2500.JPEG
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d32793b3abeaae4ed783ea5ac1566d17 = L.marker(
+                [34.00412222222222, -6.84598611111111],
+                {}
+            ).addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var icon_1efd7ee6eabffb07be551ea8f574d84a = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "stop", "iconColor": "white", "markerColor": "purple", "prefix": "fa"}
+            );
+            marker_d32793b3abeaae4ed783ea5ac1566d17.setIcon(icon_1efd7ee6eabffb07be551ea8f574d84a);
+        
+    
+        var popup_5c4c056d821866c379662b62df1bd878 = L.popup({"maxWidth": 400});
+
+        
+            
+                var html_528c3b74b3562e4a986a5facda86ca8f = $(`<div id="html_528c3b74b3562e4a986a5facda86ca8f" style="width: 100.0%; height: 100.0%;">         <div style="min-width: 280px; font-family: Arial, sans-serif;">             <h4 style="margin: 0 0 8px 0; color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 4px;">                 📷 IMG_3467.JPEG             </h4>                          <table style="width: 100%; font-size: 0.9em;">                 <tr>                     <td style="color: #666; padding: 2px 8px 2px 0;"><b>Coordonnées:</b></td>                     <td>34.004122, -6.845986</td>                 </tr>                 <tr>                     <td style="color: #666;"><b>Format DMS:</b></td>                     <td>34°0'14.8"N, 6°50'45.5"W</td>                 </tr>                          <tr>                     <td style="color: #666;"><b>Date:</b></td>                     <td>Non disponible</td>                 </tr>                 <tr>                     <td style="color: #666;"><b>Appareil:</b></td>                     <td>Non disponible</td>                 </tr>             </table>                      <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #ddd;">                 <h5 style="color: #d32f2f; margin: 0 0 6px 0;">⚠️ Anomalies détectées</h5>                              <div style="background: #f57c0015; border-left: 3px solid #f57c00;                              padding: 4px 8px; margin: 4px 0; border-radius: 0 4px 4px 0;">                     <span style="color: #f57c00; font-weight: bold; font-size: 0.85em;">                         HIGH                     </span><br>                     <span style="font-size: 0.85em;">Photo prise dans un pays non autorisé: Maroc (MA)</span>                 </div>                 </div></div></div>`)[0];
+                popup_5c4c056d821866c379662b62df1bd878.setContent(html_528c3b74b3562e4a986a5facda86ca8f);
+            
+        
+
+        marker_d32793b3abeaae4ed783ea5ac1566d17.bindPopup(popup_5c4c056d821866c379662b62df1bd878)
+        ;
+
+        
+    
+    
+            marker_d32793b3abeaae4ed783ea5ac1566d17.bindTooltip(
+                `<div>
+                     IMG_3467.JPEG
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_b84224f3656b67e4666aeec2d8a5d9fe = L.polyline(
+                [[34.03295555555555, -6.835522222222222], [34.00412222222222, -6.84598611111111]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            poly_line_b84224f3656b67e4666aeec2d8a5d9fe.bindTooltip(
+                `<div>
+                     Trajectoire
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_ecfe88e70271134f0f0db1faecb24819 = L.featureGroup(
+                {}
+            );
+        
+    
+            var circle_marker_efa048fab3edb6173fa61ce7fe013603 = L.circleMarker(
+                [34.03295555555555, -6.835522222222222],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_ecfe88e70271134f0f0db1faecb24819);
+        
+    
+        var popup_6d34ce8825ae48c05a80c0b6018355bf = L.popup({"maxWidth": 300});
+
+        
+            
+                var html_64c1ed3462b1069765ec68c9d0c32088 = $(`<div id="html_64c1ed3462b1069765ec68c9d0c32088" style="width: 100.0%; height: 100.0%;"><b>COUNTRY</b><br>Photo prise dans un pays non autorisé: Maroc (MA)<br>Sévérité: HIGH</div>`)[0];
+                popup_6d34ce8825ae48c05a80c0b6018355bf.setContent(html_64c1ed3462b1069765ec68c9d0c32088);
+            
+        
+
+        circle_marker_efa048fab3edb6173fa61ce7fe013603.bindPopup(popup_6d34ce8825ae48c05a80c0b6018355bf)
+        ;
+
+        
+    
+    
+            var circle_marker_0c8a7ea1cfd9d01c228324bf3d96f99b = L.circleMarker(
+                [34.00412222222222, -6.84598611111111],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_ecfe88e70271134f0f0db1faecb24819);
+        
+    
+        var popup_36557c6623074f2f061defbea3bbfc01 = L.popup({"maxWidth": 300});
+
+        
+            
+                var html_c82c790a4ef947c2d39d5e29959e004c = $(`<div id="html_c82c790a4ef947c2d39d5e29959e004c" style="width: 100.0%; height: 100.0%;"><b>COUNTRY</b><br>Photo prise dans un pays non autorisé: Maroc (MA)<br>Sévérité: HIGH</div>`)[0];
+                popup_36557c6623074f2f061defbea3bbfc01.setContent(html_c82c790a4ef947c2d39d5e29959e004c);
+            
+        
+
+        circle_marker_0c8a7ea1cfd9d01c228324bf3d96f99b.bindPopup(popup_36557c6623074f2f061defbea3bbfc01)
+        ;
+
+        
+    
+    
+            feature_group_ecfe88e70271134f0f0db1faecb24819.addTo(map_d5766621c508f24434041d675a367690);
+        
+    
+            var layer_control_995ce71e3b5a7805d1e3a071be598dd6_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_316a6a046f801915e6f50701aa0058f3,
+                    "Clair" : tile_layer_908df5202ef207dca9ef51700cc360ad,
+                    "Sombre" : tile_layer_ba98a05e92a926832445fc0b978e9bc0,
+                    "Satellite" : tile_layer_a5114f80beb0f08cbdce79e5d10eb15f,
+                },
+                overlays :  {
+                    "Photos (clusters)" : marker_cluster_5fa2b454028a06d0af6f7f93d7a3effa,
+                    "Zones d\u0027anomalies" : feature_group_ecfe88e70271134f0f0db1faecb24819,
+                },
+            };
+            let layer_control_995ce71e3b5a7805d1e3a071be598dd6 = L.control.layers(
+                layer_control_995ce71e3b5a7805d1e3a071be598dd6_layers.base_layers,
+                layer_control_995ce71e3b5a7805d1e3a071be598dd6_layers.overlays,
+                {"autoZIndex": true, "collapsed": false, "position": "topright"}
+            ).addTo(map_d5766621c508f24434041d675a367690);
+
+        
+</script>
+</html>

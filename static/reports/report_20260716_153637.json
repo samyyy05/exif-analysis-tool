@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-07-16T15:36:37.463875",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 0,
+    "total_anomalies": 0
+  },
+  "anomalies": [],
+  "images": [
+    {
+      "filename": "23xxesym0e9w18z2904frnpgy7.jpg",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\23xxesym0e9w18z2904frnpgy7.jpg",
+      "file_size": 189345,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1200,
+        "height": 800
+      },
+      "timestamp": "2020-11-05 11:56:18",
+      "timestamp_iso": "2020-11-05T11:56:18",
+      "gps": null,
+      "device": {
+        "make": "FUJIFILM",
+        "model": "X100F",
+        "software": "Adobe Photoshop Lightroom Classic 10.0 (Macintosh)",
+        "serial": "74M52065"
+      },
+      "orientation": 1,
+      "has_exif": true,
+      "raw_exif_count": 44
+    }
+  ]
+}

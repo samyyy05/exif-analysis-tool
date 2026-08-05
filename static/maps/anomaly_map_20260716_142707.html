@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a4094380bac5671baca8cf89cbb41900 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_a4094380bac5671baca8cf89cbb41900" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a4094380bac5671baca8cf89cbb41900 = L.map(
+                "map_a4094380bac5671baca8cf89cbb41900",
+                {
+                    center: [34.018538888888884, -6.840754166666667],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 4,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6f2ddf6b29309d6b8f828521a96c6ab5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_6f2ddf6b29309d6b8f828521a96c6ab5.addTo(map_a4094380bac5671baca8cf89cbb41900);
+        
+    
+            var marker_4468277f66db5e5d4841d50fcf43d120 = L.marker(
+                [34.03295555555555, -6.835522222222222],
+                {}
+            ).addTo(map_a4094380bac5671baca8cf89cbb41900);
+        
+    
+            var icon_696e8755f86a208bea071b2edb2957ea = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "exclamation-triangle", "iconColor": "white", "markerColor": "orange", "prefix": "fa"}
+            );
+            marker_4468277f66db5e5d4841d50fcf43d120.setIcon(icon_696e8755f86a208bea071b2edb2957ea);
+        
+    
+        var popup_f73dff49f957d7103a469a64d2b0448a = L.popup({"maxWidth": 400});
+
+        
+            
+                var html_e5fae25108bc09f5c28bbb5742155903 = $(`<div id="html_e5fae25108bc09f5c28bbb5742155903" style="width: 100.0%; height: 100.0%;">             <div style="min-width: 250px;">                 <h4 style="color: orange; margin-bottom: 5px;">                     ⚠️ COUNTRY                 </h4>                 <p><b>Sévérité:</b> HIGH</p>                 <p><b>Description:</b> Photo prise dans un pays non autorisé: Maroc (MA)</p>                 <p><b>Fichiers:</b> IMG_2500.JPEG</p>                 <hr style="margin: 8px 0;">                 <p style="font-size: 0.9em; color: #666;">                     Coord: 34.0330, -6.8355                 </p>             </div>             </div>`)[0];
+                popup_f73dff49f957d7103a469a64d2b0448a.setContent(html_e5fae25108bc09f5c28bbb5742155903);
+            
+        
+
+        marker_4468277f66db5e5d4841d50fcf43d120.bindPopup(popup_f73dff49f957d7103a469a64d2b0448a)
+        ;
+
+        
+    
+    
+            marker_4468277f66db5e5d4841d50fcf43d120.bindTooltip(
+                `<div>
+                     COUNTRY (HIGH)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_bc9841c245b334d9a4c40140d0635935 = L.marker(
+                [34.00412222222222, -6.84598611111111],
+                {}
+            ).addTo(map_a4094380bac5671baca8cf89cbb41900);
+        
+    
+            var icon_deb39e079747266d79dbfa23fb9ccd03 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "exclamation-triangle", "iconColor": "white", "markerColor": "orange", "prefix": "fa"}
+            );
+            marker_bc9841c245b334d9a4c40140d0635935.setIcon(icon_deb39e079747266d79dbfa23fb9ccd03);
+        
+    
+        var popup_dbfdb09a7561115d43e728d889499658 = L.popup({"maxWidth": 400});
+
+        
+            
+                var html_d2e8e3b6c1abf29be4cc6baea93b10af = $(`<div id="html_d2e8e3b6c1abf29be4cc6baea93b10af" style="width: 100.0%; height: 100.0%;">             <div style="min-width: 250px;">                 <h4 style="color: orange; margin-bottom: 5px;">                     ⚠️ COUNTRY                 </h4>                 <p><b>Sévérité:</b> HIGH</p>                 <p><b>Description:</b> Photo prise dans un pays non autorisé: Maroc (MA)</p>                 <p><b>Fichiers:</b> IMG_3467.JPEG</p>                 <hr style="margin: 8px 0;">                 <p style="font-size: 0.9em; color: #666;">                     Coord: 34.0041, -6.8460                 </p>             </div>             </div>`)[0];
+                popup_dbfdb09a7561115d43e728d889499658.setContent(html_d2e8e3b6c1abf29be4cc6baea93b10af);
+            
+        
+
+        marker_bc9841c245b334d9a4c40140d0635935.bindPopup(popup_dbfdb09a7561115d43e728d889499658)
+        ;
+
+        
+    
+    
+            marker_bc9841c245b334d9a4c40140d0635935.bindTooltip(
+                `<div>
+                     COUNTRY (HIGH)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>

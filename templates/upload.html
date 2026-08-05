@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}Upload - EXIF Analyzer{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">
+            Analyse des métadonnées <span class="text-blue-600">EXIF</span>
+        </h1>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Détectez les géolocalisations suspectes dans vos images. 
+            Extrayez automatiquement les données GPS et identifiez les anomalies.
+        </p>
+    </div>
+    
+    <!-- Upload Form -->
+    <div class="card mb-8">
+        <form id="uploadForm" action="{{ url_for('upload_files') }}" method="POST" 
+              enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <!-- Drop Zone -->
+            <div id="dropZone" class="drop-zone mb-6">
+                <input type="file" name="files" id="fileInput" multiple accept="image/*" 
+                       class="hidden" required>
+                <div class="pointer-events-none">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cloud-upload-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <p class="text-lg font-medium text-gray-700 mb-2">
+                        Glissez-déposez vos images ici
+                    </p>
+                    <p class="text-sm text-gray-500 mb-4">
+                        ou <span class="text-blue-600 font-medium">cliquez pour parcourir</span>
+                    </p>
+                    <p class="text-xs text-gray-400">
+                        Formats supportés: JPG, JPEG, PNG, TIFF, HEIC 
+                        <span class="mx-1">|</span> 
+                        Max 16 Mo par fichier
+                    </p>
+                </div>
+            </div>
+            
+            <!-- File List Preview -->
+            <div id="fileList" class="hidden mb-6">
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">
+                    <i class="fas fa-images mr-2"></i>Fichiers sélectionnés
+                    <span id="fileCount" class="text-gray-400 font-normal"></span>
+                </h3>
+                <div id="fileItems" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+            
+            <!-- Analysis Options -->
+            <div class="border-t border-gray-100 pt-6 mb-6">
+                <h3 class="text-sm font-semibold text-gray-700 mb-4">
+                    <i class="fas fa-cog mr-2"></i>Options d'analyse
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Detect Anomalies -->
+                    <label class="flex items-start gap-3 p-4 border border-gray-200 rounded-lg 
+                                  cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="detect_anomalies" id="detectAnomalies" 
+                               class="mt-1 w-4 h-4 text-blue-600 rounded" checked>
+                        <div>
+                            <div class="font-medium text-gray-800">Détecter les anomalies</div>
+                            <div class="text-xs text-gray-500 mt-1">
+                                Active la détection de vitesses impossibles, pays non autorisés, etc.
+                            </div>
+                        </div>
+                    </label>
+                    
+                    <!-- Allowed Countries -->
+                    <div class="p-4 border border-gray-200 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-globe-europe mr-1.5"></i>Pays autorisés (optionnel)
+                        </label>
+                        <input type="text" name="allowed_countries" 
+                               placeholder="Ex: FR BE CH (codes ISO)"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm
+                                      focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                                      outline-none transition-all">
+                        <p class="text-xs text-gray-500 mt-1">
+                            Laissez vide pour ne pas filtrer par pays
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Max Speed -->
+                <div class="mt-4 p-4 border border-gray-200 rounded-lg">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-tachometer-alt mr-1.5"></i>Vitesse maximale normale (km/h)
+                    </label>
+                    <input type="number" name="max_speed" value="900" min="1" max="50000"
+                           class="w-32 px-3 py-2 border border-gray-300 rounded-lg text-sm
+                                  focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                                  outline-none transition-all">
+                    <p class="text-xs text-gray-500 mt-1">
+                        Au-delà de cette vitesse, le déplacement est considéré comme suspect 
+                        (900 km/h ≈ vitesse d'un avion commercial)
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" 
+                    class="btn-primary w-full justify-center py-3 text-lg disabled:opacity-50 
+                           disabled:cursor-not-allowed" disabled>
+                <i class="fas fa-search"></i>
+                Lancer l'analyse
+            </button>
+        </form>
+    </div>
+    
+    <!-- Info Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card text-center">
+            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-map-marker-alt text-blue-600"></i>
+            </div>
+            <h3 class="font-semibold text-gray-800 mb-2">Extraction GPS</h3>
+            <p class="text-sm text-gray-500">
+                Extrait automatiquement les coordonnées GPS, la date de prise de vue et les infos de l'appareil.
+            </p>
+        </div>
+        
+        <div class="card text-center">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-exclamation-triangle text-red-600"></i>
+            </div>
+            <h3 class="font-semibold text-gray-800 mb-2">Détection d'anomalies</h3>
+            <p class="text-sm text-gray-500">
+                Identifie les vitesses impossibles, les téléportations et les pays non autorisés.
+            </p>
+        </div>
+        
+        <div class="card text-center">
+            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-map text-green-600"></i>
+            </div>
+            <h3 class="font-semibold text-gray-800 mb-2">Cartes interactives</h3>
+            <p class="text-sm text-gray-500">
+                Visualisez les trajectoires et anomalies sur des cartes Folium interactives.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // === Upload Form JavaScript ===
+    
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const fileItems = document.getElementById('fileItems');
+    const fileCount = document.getElementById('fileCount');
+    const submitBtn = document.getElementById('submitBtn');
+    const uploadForm = document.getElementById('uploadForm');
+    
+    let selectedFiles = [];
+    
+    // Click sur la drop zone -> ouvre le file picker
+    dropZone.addEventListener('click', () => fileInput.click());
+    
+    // Sélection de fichiers
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+    });
+    
+    // Drag & Drop
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+    });
+    
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+    });
+    
+    function handleFiles(files) {
+        selectedFiles = Array.from(files);
+        
+        if (selectedFiles.length === 0) {
+            fileList.classList.add('hidden');
+            submitBtn.disabled = true;
+            return;
+        }
+        
+        // Affiche la liste
+        fileList.classList.remove('hidden');
+        fileCount.textContent = `(${selectedFiles.length})`;
+        
+        // Génère les éléments de la liste
+        fileItems.innerHTML = selectedFiles.map((file, index) => {
+            const size = formatFileSize(file.size);
+            const icon = getFileIcon(file.name);
+            return `
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div class="flex items-center gap-3">
+                        <i class="${icon} text-gray-400"></i>
+                        <span class="text-sm font-medium text-gray-700 truncate max-w-xs">${file.name}</span>
+                        <span class="text-xs text-gray-400">${size}</span>
+                    </div>
+                    <button type="button" onclick="removeFile(${index})" 
+                            class="text-gray-400 hover:text-red-500 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        }).join('');
+        
+        submitBtn.disabled = false;
+    }
+    
+    function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        
+        // Recrée le DataTransfer pour mettre à jour l'input
+        const dt = new DataTransfer();
+        selectedFiles.forEach(f => dt.items.add(f));
+        fileInput.files = dt.files;
+        
+        if (selectedFiles.length === 0) {
+            fileList.classList.add('hidden');
+            submitBtn.disabled = true;
+        } else {
+            handleFiles(fileInput.files);
+        }
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 o';
+        const k = 1024;
+        const sizes = ['o', 'Ko', 'Mo', 'Go'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+    
+    function getFileIcon(filename) {
+        const ext = filename.split('.').pop().toLowerCase();
+        const icons = {
+            'jpg': 'fas fa-image',
+            'jpeg': 'fas fa-image',
+            'png': 'fas fa-image',
+            'tiff': 'fas fa-image',
+            'tif': 'fas fa-image',
+            'heic': 'fas fa-image',
+        };
+        return icons[ext] || 'fas fa-file';
+    }
+    
+    // Animation du bouton submit
+    uploadForm.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyse en cours...';
+    });
+</script>
+{% endblock %}

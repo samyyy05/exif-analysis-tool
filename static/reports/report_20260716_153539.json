@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-07-16T15:35:39.616026",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 0,
+    "total_anomalies": 0
+  },
+  "anomalies": [],
+  "images": [
+    {
+      "filename": "random-location.jpg",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\random-location.jpg",
+      "file_size": 66057,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 550,
+        "height": 366
+      },
+      "timestamp": null,
+      "timestamp_iso": null,
+      "gps": null,
+      "device": {},
+      "orientation": null,
+      "has_exif": false,
+      "raw_exif_count": 0
+    }
+  ]
+}

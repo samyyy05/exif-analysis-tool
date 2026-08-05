@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-07-19T18:26:30.719361",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 1,
+    "total_anomalies": 0
+  },
+  "anomalies": [],
+  "images": [
+    {
+      "filename": "IMG_2650.JPEG",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\IMG_2650.JPEG",
+      "file_size": 352624,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1242,
+        "height": 2208
+      },
+      "timestamp": null,
+      "timestamp_iso": null,
+      "gps": {
+        "latitude": 33.59431666666667,
+        "longitude": -7.595827777777777
+      },
+      "device": {},
+      "orientation": 1,
+      "has_exif": true,
+      "raw_exif_count": 15
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-07-15T13:06:39.582883",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 1,
+    "total_anomalies": 1
+  },
+  "anomalies": [
+    {
+      "type": "COUNTRY",
+      "severity": "HIGH",
+      "description": "Photo prise dans un pays non autorisé: France (FR)",
+      "affected_files": [
+        "01_paris_matin.jpg"
+      ],
+      "coordinates": [
+        48.8566,
+        2.3522000000000003
+      ],
+      "details": {
+        "country": "France",
+        "country_code": "FR",
+        "address": "6, Place de l'Hôtel-de-Ville - Esplanade de la Libération, Quartier Saint-Merri, Paris 4e Arrondissement, Paris, Île-de-France, France métropolitaine, 75004, France",
+        "allowed_countries": [
+          "504"
+        ]
+      },
+      "timestamp": "2024-06-15T09:00:00"
+    }
+  ],
+  "images": [
+    {
+      "filename": "01_paris_matin.jpg",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\01_paris_matin.jpg",
+      "file_size": 30964,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "timestamp": "2024-06-15 09:00:00",
+      "timestamp_iso": "2024-06-15T09:00:00",
+      "gps": {
+        "latitude": 48.8566,
+        "longitude": 2.3522000000000003,
+        "altitude": 35.0
+      },
+      "device": {
+        "make": "TestCam",
+        "model": "EXIF-Analyzer Test Rig",
+        "software": "generate_test_images.py"
+      },
+      "orientation": null,
+      "has_exif": true,
+      "raw_exif_count": 7
+    }
+  ]
+}

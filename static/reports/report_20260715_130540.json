@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-07-15T13:05:40.785487",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 1,
+    "total_anomalies": 0
+  },
+  "anomalies": [],
+  "images": [
+    {
+      "filename": "IMG_3467.JPEG",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\IMG_3467.JPEG",
+      "file_size": 466593,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1242,
+        "height": 2208
+      },
+      "timestamp": null,
+      "timestamp_iso": null,
+      "gps": {
+        "latitude": 34.00412222222222,
+        "longitude": -6.84598611111111
+      },
+      "device": {},
+      "orientation": 1,
+      "has_exif": true,
+      "raw_exif_count": 15
+    }
+  ]
+}

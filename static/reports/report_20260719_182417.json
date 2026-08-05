@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-07-19T18:24:17.078521",
+  "version": "1.0.0",
+  "summary": {
+    "total_images": 1,
+    "total_with_gps": 1,
+    "total_anomalies": 1
+  },
+  "anomalies": [
+    {
+      "type": "COUNTRY",
+      "severity": "HIGH",
+      "description": "Photo prise dans un pays non autorisé: Maroc (MA)",
+      "affected_files": [
+        "IMG_1800.JPEG"
+      ],
+      "coordinates": [
+        35.059574999999995,
+        -2.2122444444444445
+      ],
+      "details": {
+        "country": "Maroc",
+        "country_code": "MA",
+        "address": "RP6000, Laâtamna, Caïdat de Laâtamna, Cercle d'Ahfir, Province de Berkane, Oriental, 63602, Maroc",
+        "allowed_countries": [
+          "FR"
+        ]
+      },
+      "timestamp": null
+    }
+  ],
+  "images": [
+    {
+      "filename": "IMG_1800.JPEG",
+      "file_path": "C:\\Users\\hp\\Desktop\\exif-analysis-tool\\static\\uploads\\IMG_1800.JPEG",
+      "file_size": 711776,
+      "format": "JPEG",
+      "mode": "RGB",
+      "dimensions": {
+        "width": 1242,
+        "height": 2208
+      },
+      "timestamp": null,
+      "timestamp_iso": null,
+      "gps": {
+        "latitude": 35.059574999999995,
+        "longitude": -2.2122444444444445
+      },
+      "device": {},
+      "orientation": 1,
+      "has_exif": true,
+      "raw_exif_count": 15
+    }
+  ]
+}
